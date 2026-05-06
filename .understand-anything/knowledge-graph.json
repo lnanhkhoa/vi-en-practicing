@@ -1,0 +1,3278 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "writing",
+    "languages": [
+      "config",
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "markdown",
+      "sql",
+      "typescript"
+    ],
+    "frameworks": [
+      "Bun",
+      "Drizzle Kit",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "React",
+      "Tailwind CSS",
+      "Vite"
+    ],
+    "description": "Localhost AI-assisted Vietnamese to English writing practice app: pick a CEFR level / topic / length, translate prompts via chip board or free-type with hints, then get graded by an LLM. Bun.serve TypeScript backend with Postgres + Drizzle ORM, Vite + React + Tailwind v4 + shadcn/ui frontend, powered by z.ai glm-4.6 over an OpenAI-compatible API.",
+    "analyzedAt": "2026-05-06T07:12:46.591461+00:00",
+    "gitCommitHash": "7596c5057827ab185e4f0d94e718c9519c8ebabf"
+  },
+  "nodes": [
+    {
+      "id": "file:drizzle.config.ts",
+      "type": "file",
+      "name": "drizzle.config.ts",
+      "filePath": "drizzle.config.ts",
+      "summary": "Drizzle Kit configuration declaring Postgres dialect, schema location and migration output for the project's ORM tooling.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "database",
+        "drizzle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/__tests__/pool.test.ts",
+      "type": "file",
+      "name": "pool.test.ts",
+      "filePath": "server/__tests__/pool.test.ts",
+      "summary": "Integration tests for the sentence pool refill flow validating ensurePool, quickfill, background batch fill and lock acquisition behaviour against a real database.",
+      "tags": [
+        "test",
+        "integration-test",
+        "pool",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:server/__tests__/repo.test.ts",
+      "type": "file",
+      "name": "repo.test.ts",
+      "filePath": "server/__tests__/repo.test.ts",
+      "summary": "Integration tests for the Drizzle repository covering sentence insertion, attempt recording, lifecycle transitions, pickNextForPool ordering and pool lock TTL semantics.",
+      "tags": [
+        "test",
+        "integration-test",
+        "repository",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:server/__tests__/routes.test.ts",
+      "type": "file",
+      "name": "routes.test.ts",
+      "filePath": "server/__tests__/routes.test.ts",
+      "summary": "HTTP route tests exercising handleRequest with mocked z.ai client to verify /next-sentence, /grade, /grade-stream and /attempts endpoints end-to-end.",
+      "tags": [
+        "test",
+        "integration-test",
+        "api-handler",
+        "http"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:server/__tests__/setup.ts",
+      "type": "file",
+      "name": "setup.ts",
+      "filePath": "server/__tests__/setup.ts",
+      "summary": "Test bootstrap that truncates pool, sentence and attempt tables to provide a clean database state before each test.",
+      "tags": [
+        "test",
+        "test-utility",
+        "fixture",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/db/client.ts",
+      "type": "file",
+      "name": "client.ts",
+      "filePath": "server/db/client.ts",
+      "summary": "Drizzle Postgres client singleton wiring the node-postgres pool to the shared schema for repository use across the server.",
+      "tags": [
+        "database",
+        "client",
+        "drizzle",
+        "singleton"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/db/repo.ts",
+      "type": "file",
+      "name": "repo.ts",
+      "filePath": "server/db/repo.ts",
+      "summary": "Data access layer over Drizzle exposing sentence and attempt CRUD, pool selection with row-level locking, lifecycle transitions, batch inserts and TTL-based refill locks.",
+      "tags": [
+        "repository",
+        "data-model",
+        "database",
+        "transaction",
+        "concurrency"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:server/db/schema.ts",
+      "type": "file",
+      "name": "schema.ts",
+      "filePath": "server/db/schema.ts",
+      "summary": "Drizzle table definitions for sentences, attempts and pool refill locks including columns, indexes and JSONB typed payloads used across the app.",
+      "tags": [
+        "schema-definition",
+        "data-model",
+        "database",
+        "drizzle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "server/index.ts",
+      "summary": "Bun.serve HTTP entry point dispatching /next-sentence, /grade, /grade-stream and /attempts routes with CORS, JSON helpers, fast-grade fast path and SSE streaming.",
+      "tags": [
+        "entry-point",
+        "api-handler",
+        "http",
+        "streaming",
+        "bun"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses Bun.serve and ReadableStream for SSE; declares a small HttpError class for typed bad-request handling."
+    },
+    {
+      "id": "file:server/pool.ts",
+      "type": "file",
+      "name": "pool.ts",
+      "filePath": "server/pool.ts",
+      "summary": "Sentence pool orchestration: blocks the request when the pool is empty by quickfilling via streaming z.ai generation, then triggers background batch refills under a TTL lock.",
+      "tags": [
+        "service",
+        "pool",
+        "concurrency",
+        "background-job"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:server/store.ts",
+      "type": "file",
+      "name": "store.ts",
+      "filePath": "server/store.ts",
+      "summary": "Re-export shim mapping legacy in-memory store names (append, findById, loadAll) to the Drizzle repository implementations for backwards compatibility.",
+      "tags": [
+        "barrel",
+        "compatibility-shim",
+        "repository"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "server/types.ts",
+      "summary": "Shared TypeScript domain types and constants for sentences, attempts, grading verdicts, pool keys and z.ai request/response shapes.",
+      "tags": [
+        "type-definition",
+        "domain-model",
+        "shared"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/zai.ts",
+      "type": "file",
+      "name": "zai.ts",
+      "filePath": "server/zai.ts",
+      "summary": "z.ai (glm-4.6, OpenAI-compatible) client implementing JSON chat, SSE streaming chat, sentence generation (single/batch/stream), grading (fast-path + LLM, with stream) and verdict shaping.",
+      "tags": [
+        "service",
+        "ai-client",
+        "llm",
+        "streaming",
+        "grading"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Hand-rolled SSE parser over fetch ReadableStream with abort signal plumbing and timing telemetry."
+    },
+    {
+      "id": "function:server/__tests__/repo.test.ts:seedPool",
+      "type": "function",
+      "name": "seedPool",
+      "filePath": "server/__tests__/repo.test.ts",
+      "lineRange": [
+        127,
+        140
+      ],
+      "summary": "Test helper that bulk-inserts N pending sentences via insertBatch and returns their generated IDs for ordering assertions.",
+      "tags": [
+        "test-utility",
+        "fixture",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/__tests__/setup.ts:resetDb",
+      "type": "function",
+      "name": "resetDb",
+      "filePath": "server/__tests__/setup.ts",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Truncates attempts, sentences and pool_locks tables with cascading restart identity for test isolation.",
+      "tags": [
+        "test-utility",
+        "fixture",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/db/repo.ts:appendSentence",
+      "type": "function",
+      "name": "appendSentence",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        57,
+        87
+      ],
+      "summary": "Inserts a sentence with a sha1 vn-hash idempotency key, returning the existing row when a hash conflict occurs.",
+      "tags": [
+        "repository",
+        "insert",
+        "idempotent"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/db/repo.ts:recentSentences",
+      "type": "function",
+      "name": "recentSentences",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        94,
+        101
+      ],
+      "summary": "Returns the most recently created sentences mapped to the domain Sentence shape.",
+      "tags": [
+        "repository",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/db/repo.ts:recordAttempt",
+      "type": "function",
+      "name": "recordAttempt",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        103,
+        120
+      ],
+      "summary": "Persists a grading attempt row with score, verdict, mistakes and alternatives JSON payloads.",
+      "tags": [
+        "repository",
+        "insert",
+        "grading"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/db/repo.ts:recentAttempts",
+      "type": "function",
+      "name": "recentAttempts",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        122,
+        133
+      ],
+      "summary": "Returns the most recent attempts for a given sentence ordered by creation time.",
+      "tags": [
+        "repository",
+        "query",
+        "grading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/db/repo.ts:pickNextForPool",
+      "type": "function",
+      "name": "pickNextForPool",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        142,
+        176
+      ],
+      "summary": "Transactionally selects the next pickable sentence for a (level, topic, length) key with FOR UPDATE SKIP LOCKED, prioritising pending then recyclable served rows.",
+      "tags": [
+        "repository",
+        "transaction",
+        "concurrency",
+        "pool"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/db/repo.ts:pendingCount",
+      "type": "function",
+      "name": "pendingCount",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        178,
+        196
+      ],
+      "summary": "Counts pending sentences for a pool key to drive refill thresholds.",
+      "tags": [
+        "repository",
+        "query",
+        "pool"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/db/repo.ts:markPassed",
+      "type": "function",
+      "name": "markPassed",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        198,
+        203
+      ],
+      "summary": "Transitions a sentence to the passed lifecycle state after a successful grade.",
+      "tags": [
+        "repository",
+        "lifecycle",
+        "update"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/db/repo.ts:bumpWrongAttempt",
+      "type": "function",
+      "name": "bumpWrongAttempt",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        205,
+        210
+      ],
+      "summary": "Atomically increments wrong_attempts on a sentence to support retry/recycling logic.",
+      "tags": [
+        "repository",
+        "lifecycle",
+        "update"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/db/repo.ts:insertBatch",
+      "type": "function",
+      "name": "insertBatch",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        225,
+        246
+      ],
+      "summary": "Bulk inserts generated sentences with hash-based dedupe and topic normalization, returning surviving IDs.",
+      "tags": [
+        "repository",
+        "insert",
+        "batch"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/db/repo.ts:tryAcquireRefillLock",
+      "type": "function",
+      "name": "tryAcquireRefillLock",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        250,
+        277
+      ],
+      "summary": "Attempts to claim a named refill lock by inserting a row, falling back to deleting expired locks (TTL) before retrying \u2014 a Postgres-only mutex primitive.",
+      "tags": [
+        "repository",
+        "concurrency",
+        "lock",
+        "ttl"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/db/repo.ts:releaseRefillLock",
+      "type": "function",
+      "name": "releaseRefillLock",
+      "filePath": "server/db/repo.ts",
+      "lineRange": [
+        279,
+        281
+      ],
+      "summary": "Releases a refill lock by deleting its row.",
+      "tags": [
+        "repository",
+        "concurrency",
+        "lock"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/index.ts:handleNextSentence",
+      "type": "function",
+      "name": "handleNextSentence",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        55,
+        74
+      ],
+      "summary": "GET /next-sentence handler that validates level/topic/length, ensures the pool is filled, and returns the next sentence picked from the database.",
+      "tags": [
+        "api-handler",
+        "http",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/index.ts:persistAttempt",
+      "type": "function",
+      "name": "persistAttempt",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        77,
+        92
+      ],
+      "summary": "Fire-and-forget helper that records a grading attempt asynchronously and logs failures without blocking the response.",
+      "tags": [
+        "service",
+        "grading",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/index.ts:applyVerdictToLifecycle",
+      "type": "function",
+      "name": "applyVerdictToLifecycle",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        95,
+        98
+      ],
+      "summary": "Maps a grading verdict to either markPassed or bumpWrongAttempt to advance the sentence lifecycle.",
+      "tags": [
+        "service",
+        "lifecycle",
+        "grading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/index.ts:handleGrade",
+      "type": "function",
+      "name": "handleGrade",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        103,
+        125
+      ],
+      "summary": "POST /grade handler that runs a fast exact-match path before falling back to z.ai grading, persisting the attempt and updating sentence lifecycle.",
+      "tags": [
+        "api-handler",
+        "grading",
+        "http"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/index.ts:handleGradeStream",
+      "type": "function",
+      "name": "handleGradeStream",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        128,
+        184
+      ],
+      "summary": "POST /grade-stream handler that returns Server-Sent Events with first-token timing, fast-grade short-circuit and z.ai streaming grading.",
+      "tags": [
+        "api-handler",
+        "grading",
+        "streaming",
+        "sse"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/index.ts:handleAttempts",
+      "type": "function",
+      "name": "handleAttempts",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        186,
+        191
+      ],
+      "summary": "GET /attempts handler validating sentence_id and limit query params, returning recent attempts.",
+      "tags": [
+        "api-handler",
+        "http",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/index.ts:dispatch",
+      "type": "function",
+      "name": "dispatch",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        193,
+        200
+      ],
+      "summary": "Path-based dispatcher routing to the per-endpoint handlers and emitting JSON 404s for unknown paths.",
+      "tags": [
+        "router",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/index.ts:handleRequest",
+      "type": "function",
+      "name": "handleRequest",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        203,
+        225
+      ],
+      "summary": "Top-level Bun.serve handler implementing CORS preflight, request timing logs and HttpError-aware error mapping.",
+      "tags": [
+        "entry-point",
+        "api-handler",
+        "middleware",
+        "http"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:server/index.ts:HttpError",
+      "type": "class",
+      "name": "HttpError",
+      "filePath": "server/index.ts",
+      "lineRange": [
+        39,
+        43
+      ],
+      "summary": "Error subclass carrying an HTTP status code so handlers can throw and have handleRequest convert it to a JSON response.",
+      "tags": [
+        "error",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/pool.ts:ensurePool",
+      "type": "function",
+      "name": "ensurePool",
+      "filePath": "server/pool.ts",
+      "lineRange": [
+        31,
+        43
+      ],
+      "summary": "Guarantees at least one pending sentence is available for the pool key by calling quickfillEmpty when empty and otherwise kicking off a background refill.",
+      "tags": [
+        "service",
+        "pool",
+        "concurrency"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/pool.ts:quickfillEmpty",
+      "type": "function",
+      "name": "quickfillEmpty",
+      "filePath": "server/pool.ts",
+      "lineRange": [
+        47,
+        79
+      ],
+      "summary": "Acquires the refill lock, streams a single z.ai sentence to insert immediately, then schedules a background batch fill \u2014 falling back to waiting for another worker if the lock is taken.",
+      "tags": [
+        "service",
+        "pool",
+        "concurrency",
+        "streaming",
+        "lock"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/pool.ts:backgroundFill",
+      "type": "function",
+      "name": "backgroundFill",
+      "filePath": "server/pool.ts",
+      "lineRange": [
+        82,
+        97
+      ],
+      "summary": "Generates a batch of additional sentences via z.ai and inserts them, releasing the refill lock when done.",
+      "tags": [
+        "service",
+        "pool",
+        "background-job",
+        "batch"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/pool.ts:refillBackground",
+      "type": "function",
+      "name": "refillBackground",
+      "filePath": "server/pool.ts",
+      "lineRange": [
+        100,
+        116
+      ],
+      "summary": "Standalone background refill path used when the pool is non-empty but below threshold, generating and inserting a batch under the refill lock.",
+      "tags": [
+        "service",
+        "pool",
+        "background-job",
+        "batch"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/pool.ts:waitForPending",
+      "type": "function",
+      "name": "waitForPending",
+      "filePath": "server/pool.ts",
+      "lineRange": [
+        119,
+        127
+      ],
+      "summary": "Polls pendingCount until at least one row appears or a timeout elapses, used by losers of the refill lock race.",
+      "tags": [
+        "service",
+        "polling",
+        "concurrency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/zai.ts:chatJson",
+      "type": "function",
+      "name": "chatJson",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        32,
+        103
+      ],
+      "summary": "POSTs a chat completion to the z.ai API and parses the response content as JSON, with abort timeout and stripping of markdown JSON fences.",
+      "tags": [
+        "ai-client",
+        "http",
+        "json",
+        "llm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/zai.ts:chatJsonStream",
+      "type": "function",
+      "name": "chatJsonStream",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        107,
+        230
+      ],
+      "summary": "Streams a z.ai chat completion via SSE, accumulates content deltas, fires onFirstToken, then parses the final JSON body \u2014 with timeouts and external abort plumbing.",
+      "tags": [
+        "ai-client",
+        "streaming",
+        "sse",
+        "llm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/zai.ts:generateSentence",
+      "type": "function",
+      "name": "generateSentence",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        290,
+        299
+      ],
+      "summary": "Generates a single Vietnamese sentence via z.ai and shapes it into the domain GeneratedSentence type.",
+      "tags": [
+        "ai-client",
+        "generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/zai.ts:generateSentenceBatch",
+      "type": "function",
+      "name": "generateSentenceBatch",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        328,
+        364
+      ],
+      "summary": "Generates a batch of N sentences via a single z.ai call, validates the array shape and returns shaped sentences for bulk insert.",
+      "tags": [
+        "ai-client",
+        "generation",
+        "batch"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/zai.ts:generateSentenceStream",
+      "type": "function",
+      "name": "generateSentenceStream",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        368,
+        381
+      ],
+      "summary": "Streaming variant of single-sentence generation used by the pool quickfill path to minimise latency.",
+      "tags": [
+        "ai-client",
+        "generation",
+        "streaming"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/zai.ts:tryFastGrade",
+      "type": "function",
+      "name": "tryFastGrade",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        414,
+        426
+      ],
+      "summary": "Returns a perfect-score grading result without calling the LLM when the user's answer normalizes to the same string as the reference translation.",
+      "tags": [
+        "grading",
+        "optimization",
+        "fast-path"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/zai.ts:gradeAnswer",
+      "type": "function",
+      "name": "gradeAnswer",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        428,
+        438
+      ],
+      "summary": "Calls z.ai to grade a user translation and returns a shaped GradeResult with score, verdict, mistakes and alternatives.",
+      "tags": [
+        "ai-client",
+        "grading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/zai.ts:gradeAnswerStream",
+      "type": "function",
+      "name": "gradeAnswerStream",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        441,
+        455
+      ],
+      "summary": "Streaming variant of gradeAnswer used by /grade-stream to emit first-token timing for a snappier UX.",
+      "tags": [
+        "ai-client",
+        "grading",
+        "streaming"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:server/zai.ts:ZaiError",
+      "type": "class",
+      "name": "ZaiError",
+      "filePath": "server/zai.ts",
+      "lineRange": [
+        17,
+        21
+      ],
+      "summary": "Error subclass tagging failures that originate from the z.ai upstream API for differentiated handling.",
+      "tags": [
+        "error",
+        "ai-client"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "web/src/api.ts",
+      "summary": "HTTP client layer for the Vietnamese-to-English practice app, exposing helpers to fetch the next sentence and grade answers via JSON or SSE streaming.",
+      "tags": [
+        "api-client",
+        "http",
+        "sse",
+        "streaming",
+        "fetch"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses Fetch API + ReadableStream getReader for incremental SSE parsing with manual buffer management."
+    },
+    {
+      "id": "function:web/src/api.ts:postJson",
+      "type": "function",
+      "name": "postJson",
+      "filePath": "web/src/api.ts",
+      "lineRange": [
+        4,
+        17
+      ],
+      "summary": "Generic POST wrapper that sends a JSON body, measures round-trip time, and surfaces server error messages.",
+      "tags": [
+        "http",
+        "utility",
+        "json",
+        "timing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web/src/api.ts:streamSse",
+      "type": "function",
+      "name": "streamSse",
+      "filePath": "web/src/api.ts",
+      "lineRange": [
+        28,
+        75
+      ],
+      "summary": "Streams a Server-Sent Events response, parsing event/data frames and dispatching onStarted/onPartial callbacks until completion.",
+      "tags": [
+        "sse",
+        "streaming",
+        "event-handler",
+        "parser"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web/src/api.ts:nextSentence",
+      "type": "function",
+      "name": "nextSentence",
+      "filePath": "web/src/api.ts",
+      "lineRange": [
+        79,
+        91
+      ],
+      "summary": "Requests a new Vietnamese sentence from the backend tailored to the given level/length/topic config.",
+      "tags": [
+        "api-handler",
+        "exports",
+        "sentence-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web/src/api.ts:grade",
+      "type": "function",
+      "name": "grade",
+      "filePath": "web/src/api.ts",
+      "lineRange": [
+        93,
+        96
+      ],
+      "summary": "Submits a user translation for grading and returns the synchronous grade result.",
+      "tags": [
+        "api-handler",
+        "exports",
+        "grading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web/src/api.ts:gradeStream",
+      "type": "function",
+      "name": "gradeStream",
+      "filePath": "web/src/api.ts",
+      "lineRange": [
+        98,
+        109
+      ],
+      "summary": "Streams grading feedback over SSE, surfacing partial verdicts as the model produces them.",
+      "tags": [
+        "api-handler",
+        "exports",
+        "sse",
+        "streaming",
+        "grading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "web/src/App.tsx",
+      "summary": "Root React component that orchestrates the practice loop \u2014 generating sentences, switching between chip and free-type modes, submitting answers, and displaying feedback.",
+      "tags": [
+        "entry-point",
+        "component",
+        "orchestration",
+        "state-management"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses useState/useCallback/useEffect for local state plus a global keyboard shortcut (Esc) bound via window listener."
+    },
+    {
+      "id": "function:web/src/App.tsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "web/src/App.tsx",
+      "lineRange": [
+        23,
+        172
+      ],
+      "summary": "Main application component wiring controls, sentence card, input mode (chips or free type), and feedback panel with streaming RTT measurements.",
+      "tags": [
+        "component",
+        "react",
+        "orchestration",
+        "stateful"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:web/src/components/ChipBoard.tsx",
+      "type": "file",
+      "name": "ChipBoard.tsx",
+      "filePath": "web/src/components/ChipBoard.tsx",
+      "summary": "Drag-free word-chip composer that shuffles candidate chips per sentence and lets users assemble an answer by tapping placed/available chips.",
+      "tags": [
+        "component",
+        "react",
+        "interactive",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web/src/components/ChipBoard.tsx:shuffle",
+      "type": "function",
+      "name": "shuffle",
+      "filePath": "web/src/components/ChipBoard.tsx",
+      "lineRange": [
+        14,
+        24
+      ],
+      "summary": "Deterministic Fisher-Yates shuffle seeded by a string so chip order is stable per sentence ID.",
+      "tags": [
+        "utility",
+        "deterministic",
+        "shuffle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web/src/components/ChipBoard.tsx:ChipBoard",
+      "type": "function",
+      "name": "ChipBoard",
+      "filePath": "web/src/components/ChipBoard.tsx",
+      "lineRange": [
+        29,
+        100
+      ],
+      "summary": "Component rendering placed and available chip rows, syncing the joined answer up to the parent on every change.",
+      "tags": [
+        "component",
+        "react",
+        "interactive"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/Controls.tsx",
+      "type": "file",
+      "name": "Controls.tsx",
+      "filePath": "web/src/components/Controls.tsx",
+      "summary": "Configuration bar exposing level, length, topic, and mode pickers along with the Generate action button.",
+      "tags": [
+        "component",
+        "react",
+        "form",
+        "controls"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web/src/components/Controls.tsx:ControlsBar",
+      "type": "function",
+      "name": "ControlsBar",
+      "filePath": "web/src/components/Controls.tsx",
+      "lineRange": [
+        43,
+        155
+      ],
+      "summary": "Renders all practice settings (level, length, topic suggestions, mode) and triggers sentence generation.",
+      "tags": [
+        "component",
+        "react",
+        "form",
+        "controls"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/Feedback.tsx",
+      "type": "file",
+      "name": "Feedback.tsx",
+      "filePath": "web/src/components/Feedback.tsx",
+      "summary": "Displays grading verdict, mistakes, suggested fixes, and alternative translations returned by the streaming grader.",
+      "tags": [
+        "component",
+        "react",
+        "feedback",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:web/src/components/Feedback.tsx:Feedback",
+      "type": "function",
+      "name": "Feedback",
+      "filePath": "web/src/components/Feedback.tsx",
+      "lineRange": [
+        31,
+        92
+      ],
+      "summary": "Renders verdict badge, mistakes list, and alternative translations with a Next button to advance.",
+      "tags": [
+        "component",
+        "react",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/FreeType.tsx",
+      "type": "file",
+      "name": "FreeType.tsx",
+      "filePath": "web/src/components/FreeType.tsx",
+      "summary": "Free-text answer input with progressively revealed word hints derived from the chip list.",
+      "tags": [
+        "component",
+        "react",
+        "form",
+        "interactive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:web/src/components/FreeType.tsx:FreeType",
+      "type": "function",
+      "name": "FreeType",
+      "filePath": "web/src/components/FreeType.tsx",
+      "lineRange": [
+        14,
+        60
+      ],
+      "summary": "Textarea-based answer entry that tracks an incrementing hint level and submits on Enter.",
+      "tags": [
+        "component",
+        "react",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/SentenceCard.tsx",
+      "type": "file",
+      "name": "SentenceCard.tsx",
+      "filePath": "web/src/components/SentenceCard.tsx",
+      "summary": "Card view that shows the prompt Vietnamese sentence (or a loading state) for the user to translate.",
+      "tags": [
+        "component",
+        "react",
+        "presentational"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ThemeToggle.tsx",
+      "type": "file",
+      "name": "ThemeToggle.tsx",
+      "filePath": "web/src/components/ThemeToggle.tsx",
+      "summary": "Light/dark theme toggle that persists choice to localStorage and respects the OS preference on first load.",
+      "tags": [
+        "component",
+        "react",
+        "theme",
+        "dark-mode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/TimingBadge.tsx",
+      "type": "file",
+      "name": "TimingBadge.tsx",
+      "filePath": "web/src/components/TimingBadge.tsx",
+      "summary": "Compact badge showing AI latency and round-trip time with a tooltip breakdown of timing components.",
+      "tags": [
+        "component",
+        "react",
+        "presentational",
+        "telemetry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/alert.tsx",
+      "type": "file",
+      "name": "alert.tsx",
+      "filePath": "web/src/components/ui/alert.tsx",
+      "summary": "shadcn/ui Alert primitive with default and destructive variants plus title/description/action subcomponents.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/ui/badge.tsx",
+      "type": "file",
+      "name": "badge.tsx",
+      "filePath": "web/src/components/ui/badge.tsx",
+      "summary": "shadcn/ui Badge primitive built with class-variance-authority for inline status pills.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/button.tsx",
+      "type": "file",
+      "name": "button.tsx",
+      "filePath": "web/src/components/ui/button.tsx",
+      "summary": "shadcn/ui Button primitive with multiple variants and sizes, optionally rendering as a Radix Slot child.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/card.tsx",
+      "type": "file",
+      "name": "card.tsx",
+      "filePath": "web/src/components/ui/card.tsx",
+      "summary": "shadcn/ui Card composition primitives (Card, CardHeader, CardTitle, CardContent, etc.) for grouped surfaces.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn",
+        "layout"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:web/src/components/ui/input.tsx",
+      "type": "file",
+      "name": "input.tsx",
+      "filePath": "web/src/components/ui/input.tsx",
+      "summary": "shadcn/ui styled native input element with focus-ring and validation styling.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn",
+        "form"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/label.tsx",
+      "type": "file",
+      "name": "label.tsx",
+      "filePath": "web/src/components/ui/label.tsx",
+      "summary": "shadcn/ui Label primitive wrapping Radix Label with consistent typography.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn",
+        "form"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/select.tsx",
+      "type": "file",
+      "name": "select.tsx",
+      "filePath": "web/src/components/ui/select.tsx",
+      "summary": "shadcn/ui Select primitives (Trigger, Content, Item, Group, Scroll buttons) wrapping Radix Select for accessible dropdowns.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn",
+        "form"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:web/src/components/ui/separator.tsx",
+      "type": "file",
+      "name": "separator.tsx",
+      "filePath": "web/src/components/ui/separator.tsx",
+      "summary": "shadcn/ui Separator primitive built on Radix for horizontal or vertical dividers.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/components/ui/textarea.tsx",
+      "type": "file",
+      "name": "textarea.tsx",
+      "filePath": "web/src/components/ui/textarea.tsx",
+      "summary": "shadcn/ui styled native textarea with focus and validation styling.",
+      "tags": [
+        "component",
+        "ui-primitive",
+        "shadcn",
+        "form"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "web/src/index.css",
+      "summary": "Global Tailwind v4 stylesheet defining design tokens, OKLCH color palette, and light/dark theme variables for the app.",
+      "tags": [
+        "styles",
+        "tailwind",
+        "theming",
+        "design-tokens"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Tailwind v4 @theme inline syntax with OKLCH color space for both light and dark variants."
+    },
+    {
+      "id": "file:web/src/lib/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "web/src/lib/utils.ts",
+      "summary": "Tiny utility module exposing the cn() class-name merger combining clsx and tailwind-merge.",
+      "tags": [
+        "utility",
+        "tailwind",
+        "shadcn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "web/src/main.tsx",
+      "summary": "Vite/React entry point that mounts the App component into the DOM and pulls in the global stylesheet.",
+      "tags": [
+        "entry-point",
+        "react",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "web/src/types.ts",
+      "summary": "Shared TypeScript types describing sentence generation config, sentence payloads, grading feedback, and timing metadata used across the frontend.",
+      "tags": [
+        "type-definition",
+        "types",
+        "shared"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "web/src/vite-env.d.ts",
+      "summary": "Vite ambient type reference enabling import.meta.env typings.",
+      "tags": [
+        "type-definition",
+        "vite",
+        "ambient"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Template for runtime environment variables: z.ai API credentials/models, server port, Postgres DATABASE_URL, and sentence-pool tuning knobs (size, refill watermark, lock TTL, recycle threshold).",
+      "tags": [
+        "configuration",
+        "environment",
+        "secrets-template",
+        "runtime-config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.test.example",
+      "type": "config",
+      "name": ".env.test.example",
+      "filePath": ".env.test.example",
+      "summary": "Template for test environment variables, including a DATABASE_URL that must contain the substring 'test' to satisfy the test DB safety guard.",
+      "tags": [
+        "configuration",
+        "environment",
+        "test",
+        "secrets-template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Project-level Claude Code guidance enforcing Bun usage over Node tooling and documenting Bun.serve, bun:sqlite, Bun.sql, bun test, and HTML-import-driven frontend patterns.",
+      "tags": [
+        "documentation",
+        "ai-guidance",
+        "conventions",
+        "bun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "data/.gitkeep",
+      "summary": "Empty placeholder ensuring the data/ directory is tracked in git.",
+      "tags": [
+        "placeholder",
+        "git",
+        "directory-marker"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/system-architecture.md",
+      "type": "document",
+      "name": "system-architecture.md",
+      "filePath": "docs/system-architecture.md",
+      "summary": "System architecture reference documenting module map, data flows for generate/grade/attempts, database schema for sentences and attempts, pool lifecycle, test DB safety guard, and z.ai client layer.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "data-flow",
+        "schema-reference"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:drizzle/0000_productive_black_cat.sql:attempts",
+      "type": "table",
+      "name": "attempts",
+      "filePath": "drizzle/0000_productive_black_cat.sql",
+      "summary": "Stores user translation attempts with score, verdict, mistakes JSON, alternatives, timing, and FK to sentences.",
+      "tags": [
+        "database",
+        "table",
+        "attempts",
+        "user-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "table",
+      "name": "sentences",
+      "filePath": "drizzle/0000_productive_black_cat.sql",
+      "summary": "Stores Vietnamese source sentences with reference English, chips, notes, level/topic/length metadata, and a unique vn_hash for deduplication.",
+      "tags": [
+        "database",
+        "table",
+        "sentences",
+        "content"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:drizzle/0000_productive_black_cat.sql",
+      "type": "schema",
+      "name": "0000_productive_black_cat.sql",
+      "filePath": "drizzle/0000_productive_black_cat.sql",
+      "summary": "Initial Drizzle migration creating the sentences and attempts tables plus supporting indexes (vn_hash unique, sentence_id, created_at).",
+      "tags": [
+        "database",
+        "migration",
+        "schema-definition",
+        "initial-migration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0001_tricky_captain_marvel.sql:pool_locks",
+      "type": "table",
+      "name": "pool_locks",
+      "filePath": "drizzle/0001_tricky_captain_marvel.sql",
+      "summary": "Lightweight key/timestamp lock table coordinating concurrent sentence-pool refills.",
+      "tags": [
+        "database",
+        "table",
+        "concurrency",
+        "pool"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "type": "schema",
+      "name": "0001_tricky_captain_marvel.sql",
+      "filePath": "drizzle/0001_tricky_captain_marvel.sql",
+      "summary": "Second migration adding pool_locks table and pool/status indexes on sentences to support the prebuilt sentence-pool workflow.",
+      "tags": [
+        "database",
+        "migration",
+        "schema-definition",
+        "pool"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:drizzle/meta/_journal.json",
+      "type": "config",
+      "name": "_journal.json",
+      "filePath": "drizzle/meta/_journal.json",
+      "summary": "Drizzle migration journal tracking applied migration entries, dialect, and version metadata.",
+      "tags": [
+        "configuration",
+        "migration-state",
+        "drizzle",
+        "metadata"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:drizzle/meta/0000_snapshot.json",
+      "type": "config",
+      "name": "0000_snapshot.json",
+      "filePath": "drizzle/meta/0000_snapshot.json",
+      "summary": "Drizzle schema snapshot after migration 0000 capturing the initial sentences and attempts table definitions for diff-based migration generation.",
+      "tags": [
+        "configuration",
+        "migration-state",
+        "drizzle",
+        "snapshot"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:drizzle/meta/0001_snapshot.json",
+      "type": "config",
+      "name": "0001_snapshot.json",
+      "filePath": "drizzle/meta/0001_snapshot.json",
+      "summary": "Drizzle schema snapshot after migration 0001 reflecting the pool_locks table and added pool/status indexes used by the sentence-pool subsystem.",
+      "tags": [
+        "configuration",
+        "migration-state",
+        "drizzle",
+        "snapshot"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Root package manifest defining Bun-driven dev/test/migration scripts and depending on Drizzle ORM, OpenAI SDK, and Zod alongside drizzle-kit dev tooling.",
+      "tags": [
+        "configuration",
+        "manifest",
+        "bun",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project readme covering stack overview, setup steps, migration commands, run scripts, API surface, modes, keyboard shortcuts, and operational notes.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "setup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "Root TypeScript configuration for the Bun backend with strict mode and Bun/ESM module resolution settings.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:web/components.json",
+      "type": "config",
+      "name": "components.json",
+      "filePath": "web/components.json",
+      "summary": "shadcn/ui project configuration declaring Tailwind v4 setup, RSC/TSX flags, alias paths, and registries used by the shadcn CLI.",
+      "tags": [
+        "configuration",
+        "shadcn",
+        "ui-styling",
+        "tailwind"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "web/eslint.config.js",
+      "summary": "Flat ESLint config for the React/TS frontend wiring typescript-eslint, react-hooks, and react-refresh rules for Vite.",
+      "tags": [
+        "configuration",
+        "linting",
+        "eslint",
+        "frontend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "web/index.html",
+      "summary": "Vite HTML entry that mounts the React app via a script module pointing at src/main.tsx.",
+      "tags": [
+        "entry-point",
+        "markup",
+        "vite",
+        "frontend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:web/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "web/package.json",
+      "summary": "Frontend package manifest declaring Vite scripts and dependencies on React 19, Radix UI primitives, Tailwind v4, shadcn helpers, and TypeScript dev tooling.",
+      "tags": [
+        "configuration",
+        "manifest",
+        "frontend",
+        "vite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:web/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "web/README.md",
+      "summary": "Default Vite + React + TypeScript template readme with optional ESLint expansion guidance.",
+      "tags": [
+        "documentation",
+        "frontend",
+        "vite",
+        "boilerplate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:web/tsconfig.app.json",
+      "type": "config",
+      "name": "tsconfig.app.json",
+      "filePath": "web/tsconfig.app.json",
+      "summary": "TypeScript project config for the React app source with strict mode, bundler module resolution, and path aliases for shadcn-style @/ imports.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "frontend",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:web/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "web/tsconfig.json",
+      "summary": "Frontend TypeScript root config using project references to compose the app and node tsconfigs.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "frontend",
+        "project-references"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:web/tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "web/tsconfig.node.json",
+      "summary": "TypeScript config for Vite tooling files (vite.config.ts and friends) running in the Node build environment.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "vite",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:web/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "web/vite.config.ts",
+      "summary": "Vite configuration enabling the React and Tailwind v4 plugins, registering the @/ path alias, and proxying /api requests to the Bun backend during development.",
+      "tags": [
+        "configuration",
+        "vite",
+        "frontend",
+        "build-system"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/__tests__/setup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/db/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/zai.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/pool.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/db/repo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/pool.test.ts",
+      "target": "file:server/pool.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "file:server/__tests__/setup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "file:server/db/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "file:server/db/repo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "file:server/db/repo.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/__tests__/setup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/zai.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/db/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/routes.test.ts",
+      "target": "file:server/index.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:server/__tests__/setup.ts",
+      "target": "file:server/db/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/__tests__/setup.ts",
+      "target": "function:server/__tests__/setup.ts:resetDb",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/__tests__/setup.ts",
+      "target": "function:server/__tests__/setup.ts:resetDb",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/client.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "file:server/db/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "file:server/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:appendSentence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:appendSentence",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recentSentences",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recentSentences",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recordAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recordAttempt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recentAttempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:recentAttempts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:pickNextForPool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:pickNextForPool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:pendingCount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:pendingCount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:markPassed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:markPassed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:bumpWrongAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:bumpWrongAttempt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:insertBatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:insertBatch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:tryAcquireRefillLock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:tryAcquireRefillLock",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:releaseRefillLock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/db/repo.ts",
+      "target": "function:server/db/repo.ts:releaseRefillLock",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "file:server/store.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "file:server/db/repo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "file:server/pool.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "file:server/zai.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "file:server/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleNextSentence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:persistAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:applyVerdictToLifecycle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleGrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleGradeStream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleAttempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:dispatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "function:server/index.ts:handleRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/index.ts",
+      "target": "class:server/index.ts:HttpError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:server/index.ts:handleNextSentence",
+      "target": "function:server/pool.ts:ensurePool",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleNextSentence",
+      "target": "function:server/db/repo.ts:pickNextForPool",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleGrade",
+      "target": "function:server/zai.ts:tryFastGrade",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleGrade",
+      "target": "function:server/zai.ts:gradeAnswer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleGradeStream",
+      "target": "function:server/zai.ts:tryFastGrade",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleGradeStream",
+      "target": "function:server/zai.ts:gradeAnswerStream",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:handleAttempts",
+      "target": "function:server/db/repo.ts:recentAttempts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:persistAttempt",
+      "target": "function:server/db/repo.ts:recordAttempt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:applyVerdictToLifecycle",
+      "target": "function:server/db/repo.ts:markPassed",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/index.ts:applyVerdictToLifecycle",
+      "target": "function:server/db/repo.ts:bumpWrongAttempt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "file:server/db/repo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "file:server/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "file:server/zai.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:ensurePool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:ensurePool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:quickfillEmpty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:backgroundFill",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:refillBackground",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/pool.ts",
+      "target": "function:server/pool.ts:waitForPending",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:server/pool.ts:ensurePool",
+      "target": "function:server/db/repo.ts:pendingCount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:quickfillEmpty",
+      "target": "function:server/db/repo.ts:tryAcquireRefillLock",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:quickfillEmpty",
+      "target": "function:server/db/repo.ts:insertBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:quickfillEmpty",
+      "target": "function:server/zai.ts:generateSentenceStream",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:quickfillEmpty",
+      "target": "function:server/db/repo.ts:releaseRefillLock",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:backgroundFill",
+      "target": "function:server/zai.ts:generateSentenceBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:backgroundFill",
+      "target": "function:server/db/repo.ts:insertBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:backgroundFill",
+      "target": "function:server/db/repo.ts:releaseRefillLock",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:refillBackground",
+      "target": "function:server/db/repo.ts:tryAcquireRefillLock",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:refillBackground",
+      "target": "function:server/zai.ts:generateSentenceBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:refillBackground",
+      "target": "function:server/db/repo.ts:insertBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/pool.ts:waitForPending",
+      "target": "function:server/db/repo.ts:pendingCount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "file:server/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:chatJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:chatJsonStream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentence",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentenceBatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentenceBatch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentenceStream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:generateSentenceStream",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:tryFastGrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:tryFastGrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:gradeAnswer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:gradeAnswer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:gradeAnswerStream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "function:server/zai.ts:gradeAnswerStream",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/zai.ts",
+      "target": "class:server/zai.ts:ZaiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:server/zai.ts:generateSentence",
+      "target": "function:server/zai.ts:chatJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/zai.ts:generateSentenceBatch",
+      "target": "function:server/zai.ts:chatJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/zai.ts:generateSentenceStream",
+      "target": "function:server/zai.ts:chatJsonStream",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/zai.ts:gradeAnswer",
+      "target": "function:server/zai.ts:chatJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:server/zai.ts:gradeAnswerStream",
+      "target": "function:server/zai.ts:chatJsonStream",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:drizzle.config.ts",
+      "target": "file:server/db/schema.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:drizzle.config.ts",
+      "target": "file:server/db/client.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:postJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:streamSse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:nextSentence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:grade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:gradeStream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:nextSentence",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:grade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/api.ts",
+      "target": "function:web/src/api.ts:gradeStream",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/Controls.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/SentenceCard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/ChipBoard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/FreeType.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/Feedback.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/ThemeToggle.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/components/TimingBadge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "function:web/src/App.tsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/App.tsx",
+      "target": "function:web/src/App.tsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web/src/App.tsx:App",
+      "target": "function:web/src/api.ts:nextSentence",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:web/src/App.tsx:App",
+      "target": "function:web/src/api.ts:gradeStream",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/components/ChipBoard.tsx",
+      "target": "function:web/src/components/ChipBoard.tsx:shuffle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/components/ChipBoard.tsx",
+      "target": "function:web/src/components/ChipBoard.tsx:ChipBoard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/components/ChipBoard.tsx",
+      "target": "function:web/src/components/ChipBoard.tsx:ChipBoard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/components/Controls.tsx",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/components/Controls.tsx",
+      "target": "function:web/src/components/Controls.tsx:ControlsBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/components/Controls.tsx",
+      "target": "function:web/src/components/Controls.tsx:ControlsBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/components/Feedback.tsx",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/components/Feedback.tsx",
+      "target": "function:web/src/components/Feedback.tsx:Feedback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/components/Feedback.tsx",
+      "target": "function:web/src/components/Feedback.tsx:Feedback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/components/FreeType.tsx",
+      "target": "function:web/src/components/FreeType.tsx:FreeType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:web/src/components/FreeType.tsx",
+      "target": "function:web/src/components/FreeType.tsx:FreeType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:web/src/components/SentenceCard.tsx",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/components/TimingBadge.tsx",
+      "target": "file:web/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/main.tsx",
+      "target": "file:web/src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:web/src/main.tsx",
+      "target": "file:web/src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "schema:drizzle/0000_productive_black_cat.sql",
+      "target": "table:drizzle/0000_productive_black_cat.sql:attempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:drizzle/0000_productive_black_cat.sql",
+      "target": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:drizzle/0000_productive_black_cat.sql",
+      "target": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "schema:drizzle/0000_productive_black_cat.sql",
+      "target": "table:drizzle/0000_productive_black_cat.sql:attempts",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "target": "table:drizzle/0001_tricky_captain_marvel.sql:pool_locks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "target": "table:drizzle/0001_tricky_captain_marvel.sql:pool_locks",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "target": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:drizzle/0000_productive_black_cat.sql:attempts",
+      "target": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "schema:drizzle/0000_productive_black_cat.sql",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/0000_snapshot.json",
+      "target": "schema:drizzle/0000_productive_black_cat.sql",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/0001_snapshot.json",
+      "target": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "schema:drizzle/0000_productive_black_cat.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/system-architecture.md",
+      "target": "schema:drizzle/0000_productive_black_cat.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/system-architecture.md",
+      "target": "schema:drizzle/0001_tricky_captain_marvel.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/system-architecture.md",
+      "target": "table:drizzle/0000_productive_black_cat.sql:sentences",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/system-architecture.md",
+      "target": "table:drizzle/0000_productive_black_cat.sql:attempts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:web/package.json",
+      "target": "file:web/index.html",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:web/tsconfig.json",
+      "target": "file:web/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:web/tsconfig.app.json",
+      "target": "file:web/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:web/tsconfig.node.json",
+      "target": "file:web/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:web/components.json",
+      "target": "file:web/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web/eslint.config.js",
+      "target": "file:web/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web/index.html",
+      "target": "file:web/src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:web/vite.config.ts",
+      "target": "file:web/index.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:web/README.md",
+      "target": "file:web/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:server/__tests__/repo.test.ts",
+      "target": "function:server/__tests__/repo.test.ts:seedPool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:server/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.test.example",
+      "target": "file:server/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:server/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:server/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:server/index.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Project README, agent instructions, and system architecture notes for the writing practice app.",
+      "nodeIds": [
+        "document:CLAUDE.md",
+        "document:README.md",
+        "document:docs/system-architecture.md",
+        "document:web/README.md"
+      ]
+    },
+    {
+      "id": "layer:build-tooling",
+      "name": "Build & Tooling Configuration",
+      "description": "Bun/Vite/Drizzle build configs, TypeScript projects, ESLint, shadcn registry, env templates, and the frontend HTML entry that wire the toolchain together.",
+      "nodeIds": [
+        "file:drizzle.config.ts",
+        "config:.env.example",
+        "config:.env.test.example",
+        "config:package.json",
+        "config:tsconfig.json",
+        "config:web/components.json",
+        "config:web/package.json",
+        "config:web/tsconfig.app.json",
+        "config:web/tsconfig.json",
+        "config:web/tsconfig.node.json",
+        "file:web/eslint.config.js",
+        "file:web/index.html",
+        "file:web/vite.config.ts",
+        "file:data/.gitkeep"
+      ]
+    },
+    {
+      "id": "layer:database",
+      "name": "Database & Persistence",
+      "description": "Postgres schema, Drizzle migrations and snapshots, plus the server-side DB client and repository accessing sentences/attempts/pool_locks tables.",
+      "nodeIds": [
+        "file:server/db/client.ts",
+        "file:server/db/repo.ts",
+        "file:server/db/schema.ts",
+        "table:drizzle/0000_productive_black_cat.sql:attempts",
+        "table:drizzle/0000_productive_black_cat.sql:sentences",
+        "schema:drizzle/0000_productive_black_cat.sql",
+        "table:drizzle/0001_tricky_captain_marvel.sql:pool_locks",
+        "schema:drizzle/0001_tricky_captain_marvel.sql",
+        "config:drizzle/meta/_journal.json",
+        "config:drizzle/meta/0000_snapshot.json",
+        "config:drizzle/meta/0001_snapshot.json"
+      ]
+    },
+    {
+      "id": "layer:backend-api",
+      "name": "Backend API",
+      "description": "Bun.serve HTTP entry, shared backend types, and the legacy in-memory store that expose endpoints to the frontend.",
+      "nodeIds": [
+        "file:server/index.ts",
+        "file:server/types.ts",
+        "file:server/store.ts"
+      ]
+    },
+    {
+      "id": "layer:backend-services",
+      "name": "Backend Services",
+      "description": "Domain logic for refilling the sentence pool and the z.ai (glm-4.6) client used to grade and generate Vietnamese-to-English content.",
+      "nodeIds": [
+        "file:server/pool.ts",
+        "file:server/zai.ts"
+      ]
+    },
+    {
+      "id": "layer:backend-tests",
+      "name": "Backend Tests",
+      "description": "Bun test suites and shared setup covering pool refill, repository, and HTTP route behavior.",
+      "nodeIds": [
+        "file:server/__tests__/pool.test.ts",
+        "file:server/__tests__/repo.test.ts",
+        "file:server/__tests__/routes.test.ts",
+        "file:server/__tests__/setup.ts"
+      ]
+    },
+    {
+      "id": "layer:frontend-entry",
+      "name": "Frontend Entry",
+      "description": "Vite/React bootstrap, global Tailwind v4 stylesheet, and Vite client type declarations that mount the app.",
+      "nodeIds": [
+        "file:web/src/main.tsx",
+        "file:web/src/vite-env.d.ts",
+        "file:web/src/index.css"
+      ]
+    },
+    {
+      "id": "layer:frontend-app",
+      "name": "Frontend Application Shell",
+      "description": "Top-level App composition, REST client to the Bun backend, and shared frontend type definitions.",
+      "nodeIds": [
+        "file:web/src/App.tsx",
+        "file:web/src/api.ts",
+        "file:web/src/types.ts"
+      ]
+    },
+    {
+      "id": "layer:frontend-features",
+      "name": "Frontend Feature Components",
+      "description": "Practice-specific React components (sentence card, chip board, free-type input, controls, feedback, timing badge, theme toggle) that compose the user experience.",
+      "nodeIds": [
+        "file:web/src/components/ChipBoard.tsx",
+        "file:web/src/components/Controls.tsx",
+        "file:web/src/components/Feedback.tsx",
+        "file:web/src/components/FreeType.tsx",
+        "file:web/src/components/SentenceCard.tsx",
+        "file:web/src/components/ThemeToggle.tsx",
+        "file:web/src/components/TimingBadge.tsx"
+      ]
+    },
+    {
+      "id": "layer:frontend-ui-primitives",
+      "name": "Frontend UI Primitives",
+      "description": "shadcn/ui Radix-based primitives and the Tailwind cn() helper consumed by feature components.",
+      "nodeIds": [
+        "file:web/src/components/ui/alert.tsx",
+        "file:web/src/components/ui/badge.tsx",
+        "file:web/src/components/ui/button.tsx",
+        "file:web/src/components/ui/card.tsx",
+        "file:web/src/components/ui/input.tsx",
+        "file:web/src/components/ui/label.tsx",
+        "file:web/src/components/ui/select.tsx",
+        "file:web/src/components/ui/separator.tsx",
+        "file:web/src/components/ui/textarea.tsx",
+        "file:web/src/lib/utils.ts"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start here to understand what this project is: a localhost AI-assisted Vietnamese-to-English translation practice app. The README lays out the dual-process stack (Bun.serve backend on :3000, Vite/React frontend on :5173), the z.ai glm-4.6 model behind generation and grading, the Postgres + Drizzle storage layer, and the two practice modes (chip board vs free-type). Read this first; the rest of the tour walks the same story through actual code.",
+      "nodeIds": [
+        "document:README.md",
+        "document:docs/system-architecture.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Toolchain & Bun Conventions",
+      "description": "Before diving into code, skim the tooling. The root package.json wires Bun-driven dev/test/migration scripts and pulls in Drizzle ORM, the OpenAI SDK (used to talk to z.ai), and Zod. CLAUDE.md captures the project rule of thumb: prefer Bun.serve, Bun.sql, bun test, and HTML imports over their Node equivalents. .env.example lists every runtime knob \u2014 z.ai credentials, DATABASE_URL, and pool tuning parameters that show up later.",
+      "nodeIds": [
+        "config:package.json",
+        "document:CLAUDE.md",
+        "config:.env.example"
+      ],
+      "languageLesson": "Bun loads .env automatically \u2014 no dotenv import needed. The 'bun run dev' script orchestrates both backend (bun --hot server/index.ts) and frontend (vite) processes in parallel."
+    },
+    {
+      "order": 3,
+      "title": "Backend Entry Point",
+      "description": "server/index.ts is the Bun.serve HTTP entry that dispatches the four routes from the README's API section: /next-sentence, /grade, /grade-stream, and /attempts. It applies CORS, JSON helpers, and an SSE streaming code path. This is the top of the BFS \u2014 every other backend module is reached by following its imports outward.",
+      "nodeIds": [
+        "file:server/index.ts",
+        "file:server/types.ts"
+      ],
+      "languageLesson": "Bun.serve returns a Response from each handler and supports Server-Sent Events natively via ReadableStream \u2014 no Express middleware stack required."
+    },
+    {
+      "order": 4,
+      "title": "AI Layer: z.ai Generation & Grading",
+      "description": "server/zai.ts is the brain. It speaks the OpenAI-compatible chat API to z.ai's glm-4.6 model and exposes both single-shot JSON calls and SSE streaming. Two operations matter: generate (produce a Vietnamese sentence + reference English + chips + notes) and grade (score the user's answer with verdict, mistakes, alternatives). It also implements a deterministic 'fast-path' grader that bypasses the LLM when the answer matches the reference \u2014 the same fast-grade path index.ts short-circuits to.",
+      "nodeIds": [
+        "file:server/zai.ts"
+      ],
+      "languageLesson": "Streaming chat responses are parsed as SSE 'data:' lines; partial JSON is accumulated until valid, then progressively forwarded to the client \u2014 letting the UI render verdicts as they arrive."
+    },
+    {
+      "order": 5,
+      "title": "Sentence Pool: Latency Hiding",
+      "description": "server/pool.ts is the optimization that makes the app feel instant. Generating a sentence with an LLM takes seconds; the pool pre-builds sentences in the background so the next request usually returns immediately. When the pool is empty it 'quickfills' by streaming a single sentence to unblock the user, then triggers a batch refill behind a TTL lock so concurrent requests don't all generate the same batch.",
+      "nodeIds": [
+        "file:server/pool.ts",
+        "file:server/store.ts"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Database Schema & Tables",
+      "description": "The persistence model is small and purpose-built. The sentences table stores generated VN/EN pairs with chips, notes, and metadata \u2014 keyed by a unique vn_hash for dedup as called out in the README. The attempts table records every grading event (score, verdict, mistakes, alternatives, timing) with a FK back to sentences. A second migration adds pool_locks plus pool/status indexes to support the prebuilt-pool workflow from Step 5.",
+      "nodeIds": [
+        "schema:drizzle/0000_productive_black_cat.sql",
+        "table:drizzle/0000_productive_black_cat.sql:sentences",
+        "table:drizzle/0000_productive_black_cat.sql:attempts",
+        "table:drizzle/0001_tricky_captain_marvel.sql:pool_locks"
+      ],
+      "languageLesson": "Drizzle migrations are timestamped, ordered SQL files plus snapshot JSONs in drizzle/meta/. The snapshot lets drizzle-kit diff the desired schema against the last applied state to generate the next migration."
+    },
+    {
+      "order": 7,
+      "title": "Drizzle Repository & DB Client",
+      "description": "server/db/schema.ts mirrors the SQL tables from Step 6 in TypeScript with Drizzle column builders, including JSONB-typed payloads for chips, mistakes, and alternatives. server/db/client.ts wires a single node-postgres pool to the schema. server/db/repo.ts is the only module the rest of the backend imports for data access \u2014 it exposes sentence/attempt CRUD, batch inserts, lifecycle transitions, row-level pool selection (FOR UPDATE SKIP LOCKED), and TTL-based refill locks consumed by pool.ts.",
+      "nodeIds": [
+        "file:server/db/schema.ts",
+        "file:server/db/client.ts",
+        "file:server/db/repo.ts",
+        "file:drizzle.config.ts"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Frontend Entry & App Shell",
+      "description": "Switching to the browser side. web/index.html is the Vite HTML entry; web/src/main.tsx mounts React 19 and pulls in the global Tailwind v4 stylesheet. web/src/App.tsx is the orchestrator \u2014 it owns the practice loop: ask Controls for level/topic/length/mode, hit the API to fetch a sentence, route the answer through ChipBoard or FreeType, submit, and render Feedback. web/vite.config.ts proxies /api to the Bun backend so the dual-server setup feels like one origin.",
+      "nodeIds": [
+        "file:web/index.html",
+        "file:web/src/main.tsx",
+        "file:web/src/App.tsx",
+        "file:web/vite.config.ts"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Frontend API Client & Shared Types",
+      "description": "web/src/api.ts is the thin REST/SSE client App.tsx calls \u2014 fetch wrappers around /api/next-sentence and /api/grade, plus an EventSource-style streaming variant for /api/grade-stream that progressively yields verdict chunks. web/src/types.ts defines the shapes shared across the frontend (sentence config, sentence payload, grading feedback, timing metadata) \u2014 the mirror image of server/types.ts.",
+      "nodeIds": [
+        "file:web/src/api.ts",
+        "file:web/src/types.ts"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Practice Modes: Chip Board vs Free Type",
+      "description": "These three components are the user-visible heart of the app. Controls.tsx exposes the level/topic/length/mode pickers and the Generate button. ChipBoard.tsx (Easy mode) shuffles candidate words and lets the user assemble a sentence by tapping chips. FreeType.tsx (Normal mode) is a textarea with progressively revealed word hints derived from the same chip list. SentenceCard renders the Vietnamese prompt above them.",
+      "nodeIds": [
+        "file:web/src/components/Controls.tsx",
+        "file:web/src/components/ChipBoard.tsx",
+        "file:web/src/components/FreeType.tsx",
+        "file:web/src/components/SentenceCard.tsx"
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Feedback, Timing & Theming",
+      "description": "After submitting, Feedback.tsx renders the streamed grading verdict, mistakes, suggested fixes, and alternative translations. TimingBadge.tsx surfaces AI latency vs round-trip time in a compact tooltip \u2014 a debugging hook for the streaming pipeline from Step 4. ThemeToggle.tsx persists light/dark to localStorage and respects the OS preference. Together they close the practice loop visually.",
+      "nodeIds": [
+        "file:web/src/components/Feedback.tsx",
+        "file:web/src/components/TimingBadge.tsx",
+        "file:web/src/components/ThemeToggle.tsx"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "UI Primitives & Styling System",
+      "description": "All feature components from Steps 10\u201311 are built on shadcn/ui primitives (Button, Card, Select, Input, Textarea, Label, Badge, Alert, Separator) wired via web/components.json. web/src/lib/utils.ts exposes cn() \u2014 the clsx + tailwind-merge helper every primitive uses. web/src/index.css defines the OKLCH color tokens and light/dark theme variables consumed by all those primitives.",
+      "nodeIds": [
+        "config:web/components.json",
+        "file:web/src/lib/utils.ts",
+        "file:web/src/index.css",
+        "file:web/src/components/ui/button.tsx"
+      ],
+      "languageLesson": "Tailwind v4 uses CSS-first config: design tokens live in @theme blocks inside index.css, not tailwind.config.js. The cn() helper merges conditional class strings while resolving conflicting Tailwind utilities so the last one wins predictably."
+    },
+    {
+      "order": 13,
+      "title": "Tests & Test DB Safety Guard",
+      "description": "Three Bun test suites lock down the backend behavior end-to-end: routes.test.ts mocks the z.ai client and exercises every HTTP route; pool.test.ts validates ensurePool, quickfill, background batch fill, and lock acquisition against a real database; repo.test.ts covers Drizzle CRUD, lifecycle transitions, pickNextForPool ordering, and pool lock TTL semantics. setup.ts truncates the pool, sentence, and attempt tables before each test \u2014 and as the README warns, the test runner refuses to start unless DATABASE_URL contains the substring 'test', protecting your dev DB from accidental wipe.",
+      "nodeIds": [
+        "file:server/__tests__/routes.test.ts",
+        "file:server/__tests__/pool.test.ts",
+        "file:server/__tests__/repo.test.ts",
+        "file:server/__tests__/setup.ts"
+      ]
+    }
+  ]
+}

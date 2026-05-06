@@ -235,15 +235,31 @@ const LEN_RULES: Record<GenerateReq['length'], string> = {
   long: '15-22 words',
 };
 
+const CHIP_RULES = [
+  '- "chips" are 5-12 ordered phrase chunks. Joining chips with single spaces MUST equal reference_en (ignoring trailing punctuation).',
+  '- Chunk by pedagogical units so learners can study English structure piece by piece. Prefer SMALLER chunks over big clauses.',
+  '- Keep these multi-word units together as ONE chip:',
+  '  * Phrasal verbs: "look up", "give in", "run out of", "put off".',
+  '  * Verb + preposition collocations: "depend on", "consist of", "advised that".',
+  '  * Fixed prepositional phrases: "in the morning", "at the risk of", "to prevent".',
+  '  * Noun + noun collocations: "sugar intake", "climate change", "risk factor".',
+  '  * Determiner/possessive (+ adjective) + noun: "my daily sugar intake", "the doctor".',
+  '- Split at clause/phrase boundaries: subject | verb | object/complement | adjuncts.',
+  '- Connectors ("that", "which", "and", "but", "to" before infinitive, "because") get their own chip when they introduce a new clause.',
+  '- Modals/auxiliaries with the main verb stay together: "should reduce", "have been", "will go".',
+  '- Do NOT lump a whole clause into one chip. Example for "The doctor advised that I should reduce my daily sugar intake to prevent the risk of diabetes.":',
+  '  ["The doctor", "advised that", "I should reduce", "my daily sugar intake", "to prevent", "the risk of", "diabetes."]',
+  '- Trailing punctuation (.,?!) attaches to the preceding chip.',
+].join('\n');
+
 const GENERATE_SYSTEM = [
   'You are a Vietnamese-to-English writing tutor.',
   'Output ONLY a JSON object matching this schema:',
-  '{"vn": string, "reference_en": string, "chips": string[3..6], "notes": string}',
+  '{"vn": string, "reference_en": string, "chips": string[5..12], "notes": string}',
   'Rules:',
   '- "vn" is a natural Vietnamese sentence appropriate for the requested CEFR level.',
   '- "reference_en" is one canonical English translation.',
-  '- "chips" are 3-6 ordered phrase chunks. Joining chips with single spaces MUST equal reference_en (ignoring trailing punctuation).',
-  '- Chunks should be meaningful phrases (e.g. "I am learning", "every day"), not single articles unless natural.',
+  CHIP_RULES,
   '- "notes" is a brief grammar/vocab note (under 15 words).',
   '- No prose outside the JSON object.',
 ].join('\n');
@@ -293,7 +309,7 @@ export async function generateSentence(
   const { data: out, timing } = await chatJson<GenerateRes>(
     buildGenerateMessages(req),
     'generate',
-    { model: GENERATE_MODEL, maxTokens: 400, thinking: 'disabled' },
+    { model: GENERATE_MODEL, maxTokens: 500, thinking: 'disabled' },
   );
   return { sentence: shapeGenerated(req, out), timing };
 }
@@ -301,14 +317,13 @@ export async function generateSentence(
 const GENERATE_BATCH_SYSTEM = [
   'You are a Vietnamese-to-English writing tutor.',
   'Output ONLY a JSON object: {"sentences": Sentence[]}, where Sentence matches:',
-  '{"vn": string, "reference_en": string, "chips": string[3..6], "notes": string}',
+  '{"vn": string, "reference_en": string, "chips": string[5..12], "notes": string}',
   'Generate exactly N distinct sentences for the requested level/topic/length.',
   'Sentences MUST vary in subject, verb, and structure — no two should share the same opening clause.',
   'Per-sentence rules:',
   '- "vn" is a natural Vietnamese sentence appropriate for the requested CEFR level.',
   '- "reference_en" is one canonical English translation.',
-  '- "chips" are 3-6 ordered phrase chunks. Joining chips with single spaces MUST equal reference_en (ignoring trailing punctuation).',
-  '- Chunks should be meaningful phrases, not single articles unless natural.',
+  CHIP_RULES,
   '- "notes" is a brief grammar/vocab note (under 15 words).',
   '- No prose outside the JSON object.',
 ].join('\n');
@@ -336,8 +351,8 @@ export async function generateSentenceBatch(
       { role: 'user', content: user },
     ],
     'generate-batch',
-    // Each sentence ≈ 80-150 tokens; 20 sentences ≈ 2-3k. 4000 leaves headroom.
-    { model: GENERATE_MODEL, maxTokens: 4000, thinking: 'disabled' },
+    // Each sentence ≈ 120-220 tokens with finer chips; 20 sentences ≈ 3-5k. 6000 leaves headroom.
+    { model: GENERATE_MODEL, maxTokens: 6000, thinking: 'disabled' },
   );
   // Accept either {sentences: [...]} or a top-level array.
   const items: GenerateRes[] = Array.isArray(data)
@@ -373,7 +388,7 @@ export async function generateSentenceStream(
   const { data: out, timing } = await chatJsonStream<GenerateRes>(
     buildGenerateMessages(req),
     'generate',
-    { model: GENERATE_MODEL, maxTokens: 400, thinking: 'disabled' },
+    { model: GENERATE_MODEL, maxTokens: 500, thinking: 'disabled' },
     onFirstToken,
     signal,
   );

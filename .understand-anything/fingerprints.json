@@ -1,0 +1,586 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-05-06T07:13:46.666Z",
+  "files": {
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "9c0d89fcfbfc00aa59aa651d0708e929bece5a25978114815083f40b3cf6fd28",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    ".env.test.example": {
+      "filePath": ".env.test.example",
+      "contentHash": "4f7e4ff81d214bd9673ea77775580e07a1555a4f433b7a3a80d87eef2093ce76",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "1f39d317f2417649a7a29a1f98a220be0cdce47fa3f896c4fa565eaee9f150cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "data/.gitkeep": {
+      "filePath": "data/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "docs/system-architecture.md": {
+      "filePath": "docs/system-architecture.md",
+      "contentHash": "a6c1aa55b548e13bd63b6e5046006670e492f88c0117c71a7e698bff4796bfae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle.config.ts": {
+      "filePath": "drizzle.config.ts",
+      "contentHash": "f6f47128fd4c5f497af871119a0a330a2a8d3f7a1ae014a3a07b8aca3dbb248f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0000_productive_black_cat.sql": {
+      "filePath": "drizzle/0000_productive_black_cat.sql",
+      "contentHash": "09443bbe17b251b6eb70af06a11395ca380c76fbc3b64467f688351862c533c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle/0001_tricky_captain_marvel.sql": {
+      "filePath": "drizzle/0001_tricky_captain_marvel.sql",
+      "contentHash": "7de14eb3c4d0636fc4d1572a664c3655d9ff4d6e8783c39c30e30a7893d1c447",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle/meta/_journal.json": {
+      "filePath": "drizzle/meta/_journal.json",
+      "contentHash": "bca61d0f1f9f42a0aefe1419fcb912e1665683dd60e3d962df99a144ec8dd1dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle/meta/0000_snapshot.json": {
+      "filePath": "drizzle/meta/0000_snapshot.json",
+      "contentHash": "7485cdf2250477315cfdbac5edbd0d92c8f07d28f982b601db83e4812c55b7f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 249,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle/meta/0001_snapshot.json": {
+      "filePath": "drizzle/meta/0001_snapshot.json",
+      "contentHash": "379cc64b5880fcb49aed1cc83ee5dedb1e7be62beaff2914bdb5a171d22f72d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 356,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "1202ad2f015b3e45bd84ea5fb873cac698e3d9a96e33dc17e6249650944a97ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "a1933f022c50d1d4e12e0cd1a8353b662f6c30791162fc371c05d9061d772dcd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "server/__tests__/pool.test.ts": {
+      "filePath": "server/__tests__/pool.test.ts",
+      "contentHash": "706cae065eb76e6531484ee60b15da19baaa41daef42b23400cb0a475a0456b3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": false
+    },
+    "server/__tests__/repo.test.ts": {
+      "filePath": "server/__tests__/repo.test.ts",
+      "contentHash": "472106f9bbf4fef369de8ab1aa948c42b732b00c1ddf79c51f06a5e30adbd6e2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 231,
+      "hasStructuralAnalysis": false
+    },
+    "server/__tests__/routes.test.ts": {
+      "filePath": "server/__tests__/routes.test.ts",
+      "contentHash": "6afcfc43faf3e9e7618984518f1bc17ede58d64abd273d62eeb73f605776813e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 181,
+      "hasStructuralAnalysis": false
+    },
+    "server/__tests__/setup.ts": {
+      "filePath": "server/__tests__/setup.ts",
+      "contentHash": "8bfdcefb0f96e42cf1451ff39838c2e27000ab591ef940b3b0d46531fa898300",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "server/db/client.ts": {
+      "filePath": "server/db/client.ts",
+      "contentHash": "1b100c7f26f5e057df3da9474d34c9a2bd8874cd30b21d34116154e3340aafbf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "server/db/repo.ts": {
+      "filePath": "server/db/repo.ts",
+      "contentHash": "c0cb29ac1cbe201466237ec4379e202770788c371cabe3ad95c5692af5bca2c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 282,
+      "hasStructuralAnalysis": false
+    },
+    "server/db/schema.ts": {
+      "filePath": "server/db/schema.ts",
+      "contentHash": "6bc337b6911571bac2175a742e186eb29a5752e8ade872ccc7f36c6c9462429a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "server/index.ts": {
+      "filePath": "server/index.ts",
+      "contentHash": "8184de0eb6b7949dfed7d6b79c9175b7b71f06f647b482d0eec37249530ab7c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 236,
+      "hasStructuralAnalysis": false
+    },
+    "server/pool.ts": {
+      "filePath": "server/pool.ts",
+      "contentHash": "56cfedc523edad7aca33661002456d110047f0f0e49872580ce5db7d51c299fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 128,
+      "hasStructuralAnalysis": false
+    },
+    "server/store.ts": {
+      "filePath": "server/store.ts",
+      "contentHash": "26c7e36f38225ec545941e6afd3c58237617be0290a66714d339ebb387f90061",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "server/types.ts": {
+      "filePath": "server/types.ts",
+      "contentHash": "751278ae8a2c3725fcc969f89ad7527ab0a161c454c031051410de296fa8965e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    "server/zai.ts": {
+      "filePath": "server/zai.ts",
+      "contentHash": "e9b2ae51c810eac6469b89435e1bec9c5cf2643ea526e37b4c3f5fbfdbef7452",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 492,
+      "hasStructuralAnalysis": false
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "8f7c5a74ac6f1893f18cef03d279171b684379d80ae6fa2e386d388ebf69d61a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "web/components.json": {
+      "filePath": "web/components.json",
+      "contentHash": "d0ada54e59710099b766eae59a1a35d31b717a6ec43d73a8814de1815ddc1749",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "web/eslint.config.js": {
+      "filePath": "web/eslint.config.js",
+      "contentHash": "7a39f6bf29b2b84a243df3330c218b9688114594081bd1280a32ffaa4766d023",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "web/index.html": {
+      "filePath": "web/index.html",
+      "contentHash": "7cb5a0280c4d82d68fa343f605cf51f7d7dc6206e3fca0d52fb0409c9c542b4e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "web/package.json": {
+      "filePath": "web/package.json",
+      "contentHash": "dae9069e1dcfaa3c0c5860d0eb5c39f2e9804c82459d3200f9f25c44be957a2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "web/README.md": {
+      "filePath": "web/README.md",
+      "contentHash": "12fb6aef14b0f93d7bd8f61f2aacfcaf4624ebda25249b4339afc0b7ae1dd7a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/api.ts": {
+      "filePath": "web/src/api.ts",
+      "contentHash": "f73b23dfca129c79423dc9fdbb5198e949019a07e8cc2c4538a5bd2f2bd29801",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 110,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/App.tsx": {
+      "filePath": "web/src/App.tsx",
+      "contentHash": "112f6ceb02d151c7e179b2c66e8b54d0025e29548936edfba51a08c1e8033194",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 173,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ChipBoard.tsx": {
+      "filePath": "web/src/components/ChipBoard.tsx",
+      "contentHash": "071a09be04f0a527441964ac2da223577e0b4cfbb904705b2d1feeaa70690470",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/Controls.tsx": {
+      "filePath": "web/src/components/Controls.tsx",
+      "contentHash": "6cbdc2e47a2aa5ffb115094949b224925c030d05dffd61fbf77d9b98ca673213",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 156,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/Feedback.tsx": {
+      "filePath": "web/src/components/Feedback.tsx",
+      "contentHash": "ea88650e03c9d904926d734ddba0fcce3506f7a4301ba784a03eaff3eec4f003",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/FreeType.tsx": {
+      "filePath": "web/src/components/FreeType.tsx",
+      "contentHash": "aaed52559e75f814c2b00cb5a891aaa57488cda6a8a979b40e514a9382b0b1ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/SentenceCard.tsx": {
+      "filePath": "web/src/components/SentenceCard.tsx",
+      "contentHash": "19fcf1b4f458952e81ee9d4e09b427d7258ba5d07c95631c4406639b23dc5d5c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ThemeToggle.tsx": {
+      "filePath": "web/src/components/ThemeToggle.tsx",
+      "contentHash": "b7be5c896228e315dd1c016d38ea5878958687ec698e0dfda61e257dd7381c3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/TimingBadge.tsx": {
+      "filePath": "web/src/components/TimingBadge.tsx",
+      "contentHash": "07f1bcf046e1c1b84659db451c22366df44379173547f5eea1685fa9aa1158c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/alert.tsx": {
+      "filePath": "web/src/components/ui/alert.tsx",
+      "contentHash": "126a26b401ab2cd3f3855551d012b5dca7a96b7d6984a921add3ce2d441af4b6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/badge.tsx": {
+      "filePath": "web/src/components/ui/badge.tsx",
+      "contentHash": "1b292cd64608eef62eab1e43621071b32f794988a8c4e40fd1086cfbf8d9ef5d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/button.tsx": {
+      "filePath": "web/src/components/ui/button.tsx",
+      "contentHash": "6f7d18705d50ab348f8d47fc040ed296503a6300fea6686c0acae42dbf20099a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/card.tsx": {
+      "filePath": "web/src/components/ui/card.tsx",
+      "contentHash": "a41b4d3d618416128d0093af2575048a2de8ef25c0926bcea4f19a24a59de476",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 104,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/input.tsx": {
+      "filePath": "web/src/components/ui/input.tsx",
+      "contentHash": "c4902a8c4967875e30d9f1198175f4f5348a0cdd17e21b5e3d7c9e81d2996ed9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/label.tsx": {
+      "filePath": "web/src/components/ui/label.tsx",
+      "contentHash": "a9e5ce00e4809f1f6804d0e48de09bf364bddc424947c25d2a276c2fc6514c50",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/select.tsx": {
+      "filePath": "web/src/components/ui/select.tsx",
+      "contentHash": "c1295c1404b67895549b89225885eba08198a5d6224c733fbb8964eaaa2edff4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 193,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/separator.tsx": {
+      "filePath": "web/src/components/ui/separator.tsx",
+      "contentHash": "28e6fd5832396247a84bd8a27e57e1c9aa967efca0ec27055b08b1cb3de744bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/components/ui/textarea.tsx": {
+      "filePath": "web/src/components/ui/textarea.tsx",
+      "contentHash": "58b58d84fc54ba5f4ca46937870c619349fd9eccc4d494250ac7bc73a94e05e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/index.css": {
+      "filePath": "web/src/index.css",
+      "contentHash": "aa7aee5e1be3de0d8254cf245bd9bf35899a7ac94ae6450385888f1910cbcdd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/lib/utils.ts": {
+      "filePath": "web/src/lib/utils.ts",
+      "contentHash": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/main.tsx": {
+      "filePath": "web/src/main.tsx",
+      "contentHash": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/types.ts": {
+      "filePath": "web/src/types.ts",
+      "contentHash": "97a6cf459ea225abebadc648234d8666546125f43dc765d06c4a573f65a63198",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/vite-env.d.ts": {
+      "filePath": "web/src/vite-env.d.ts",
+      "contentHash": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "web/tsconfig.app.json": {
+      "filePath": "web/tsconfig.app.json",
+      "contentHash": "5aede4c27cb13d5bd97c72ff1cd27bab87cf63513c0ad7662bdd8d4995e16b4e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "web/tsconfig.json": {
+      "filePath": "web/tsconfig.json",
+      "contentHash": "3f24c40e2f822c632d0448261986f1422a255dc00733640a1f7a565afb42d740",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "web/tsconfig.node.json": {
+      "filePath": "web/tsconfig.node.json",
+      "contentHash": "dbece770acebd1448ab84fbdae194dc23670ee2e91ebcb1b534cace99cd0bea6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "web/vite.config.ts": {
+      "filePath": "web/vite.config.ts",
+      "contentHash": "f9094f892f6c7541d7226a1cb9869c23988a1502c65851532432c4e2e03956d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
